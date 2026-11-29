@@ -15,7 +15,7 @@ import {
   type Fornecedor, type FornecedorInput,
 } from "@/lib/fornecedores";
 
-export const Route = createFileRoute("/fornecedores")({
+export const Route = createFileRoute("/_authenticated/fornecedores")({
   head: () => ({
     meta: [
       { title: "Fornecedores — Posto Fácil" },

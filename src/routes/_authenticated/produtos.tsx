@@ -14,7 +14,7 @@ import { ConfirmarExclusao } from "@/components/confirmar-exclusao";
 import { fornecedoresQuery } from "@/lib/fornecedores";
 import { excluirProduto, formatarPreco, produtosQuery, salvarProduto, type Produto } from "@/lib/produtos";
 
-export const Route = createFileRoute("/produtos")({
+export const Route = createFileRoute("/_authenticated/produtos")({
   head: () => ({
     meta: [
       { title: "Produtos — Posto Fácil" },

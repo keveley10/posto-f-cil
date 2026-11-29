@@ -31,4 +31,4 @@ use the editor.
 
 ## Project rules
 - Data access lives in src/lib/<entity>.ts (queryOptions + supabase client CRUD); routes only render. Why: one place per table.
-- Tables `fornecedor`/`produto` keep the user's singular names and id_* columns; app has no sign-in, so RLS allows anon full CRUD. Why: user-specified schema, no auth requested.
+- Tables `fornecedor`/`produto` keep the user's singular names and id_* columns; only signed-in users (Google sign-in) may read/write via RLS; all app pages live under src/routes/_authenticated. Why: security fix, data must not be public.

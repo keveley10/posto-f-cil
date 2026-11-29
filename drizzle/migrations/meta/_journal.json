@@ -8,6 +8,13 @@
       "when": 1795974396920,
       "tag": "0000_create_fornecedor_produto",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795975061953,
+      "tag": "0001_restringe_acesso_usuarios_logados",
+      "breakpoints": true
     }
   ]
 }

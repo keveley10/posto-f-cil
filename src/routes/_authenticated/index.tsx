@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { totalFornecedoresQuery } from "@/lib/fornecedores";
 import { totalProdutosQuery } from "@/lib/produtos";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "Início — Posto Fácil" },
