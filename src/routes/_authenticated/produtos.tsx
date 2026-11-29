@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ConfirmarExclusao } from "@/components/confirmar-exclusao";
 import { fornecedoresQuery } from "@/lib/fornecedores";
+import { produtoSchema, validar } from "@/lib/validacao";
 import { excluirProduto, formatarPreco, produtosQuery, salvarProduto, type Produto } from "@/lib/produtos";
 
 export const Route = createFileRoute("/_authenticated/produtos")({
@@ -47,11 +48,13 @@ function Produtos() {
   const atualizar = () => void qc.invalidateQueries({ queryKey: ["produtos"] });
 
   const salvar = useMutation({
-    mutationFn: (f: Form) =>
-      salvarProduto(
-        { nome: f.nome.trim(), tipo: f.tipo.trim(), preco: Number(f.preco), estoque: Number(f.estoque), id_fornecedor: Number(f.id_fornecedor) },
-        editando?.id_produto,
-      ),
+    mutationFn: async (f: Form) => {
+      const dados = validar(produtoSchema, f);
+      if (!fornecedores.some((x) => x.id_fornecedor === dados.id_fornecedor)) {
+        throw new Error("Selecione um fornecedor existente.");
+      }
+      return salvarProduto(dados, editando?.id_produto);
+    },
     onSuccess: () => {
       toast.success(editando ? "Produto atualizado." : "Produto cadastrado.");
       setForm(null);
@@ -131,7 +134,6 @@ function Produtos() {
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!form.id_fornecedor) { toast.error("Selecione um fornecedor."); return; }
                 salvar.mutate(form);
               }}
             >

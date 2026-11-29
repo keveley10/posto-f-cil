@@ -14,6 +14,7 @@ import {
   excluirFornecedor, fornecedoresQuery, salvarFornecedor,
   type Fornecedor, type FornecedorInput,
 } from "@/lib/fornecedores";
+import { fornecedorSchema, validar } from "@/lib/validacao";
 
 export const Route = createFileRoute("/_authenticated/fornecedores")({
   head: () => ({
@@ -45,7 +46,7 @@ function Fornecedores() {
   };
 
   const salvar = useMutation({
-    mutationFn: (f: FornecedorInput) => salvarFornecedor(f, editando?.id_fornecedor),
+    mutationFn: async (f: FornecedorInput) => salvarFornecedor(validar(fornecedorSchema, f), editando?.id_fornecedor),
     onSuccess: () => {
       toast.success(editando ? "Fornecedor atualizado." : "Fornecedor cadastrado.");
       setForm(null);
@@ -113,9 +114,7 @@ function Fornecedores() {
           {form && (
             <form
               className="space-y-4"
-              onSubmit={(e) => { e.preventDefault(); salvar.mutate({
-                nome: form.nome.trim(), cnpj: form.cnpj.trim(), telefone: form.telefone.trim(),
-              }); }}
+              onSubmit={(e) => { e.preventDefault(); salvar.mutate(form); }}
             >
               <div className="space-y-2">
                 <Label htmlFor="nome">Nome</Label>
