@@ -1,23 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Package, Truck } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { totalFornecedoresQuery } from "@/lib/fornecedores";
+import { totalProdutosQuery } from "@/lib/produtos";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Início — Posto Fácil" },
+      { name: "description", content: "Resumo de fornecedores e produtos do posto." },
+      { property: "og:title", content: "Início — Posto Fácil" },
+      { property: "og:description", content: "Resumo de fornecedores e produtos do posto." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(totalFornecedoresQuery),
+      context.queryClient.ensureQueryData(totalProdutosQuery),
+    ]),
+  component: Inicio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Inicio() {
+  const { data: fornecedores } = useSuspenseQuery(totalFornecedoresQuery);
+  const { data: produtos } = useSuspenseQuery(totalProdutosQuery);
+  const cards = [
+    { titulo: "Fornecedores cadastrados", valor: fornecedores, icone: Truck },
+    { titulo: "Produtos cadastrados", valor: produtos, icone: Package },
+  ];
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold">Início</h1>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {cards.map((c) => (
+          <Card key={c.titulo}>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">{c.titulo}</CardTitle>
+              <c.icone className="size-5 text-primary" />
+            </CardHeader>
+            <CardContent>
+              <p className="text-4xl font-bold">{c.valor}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

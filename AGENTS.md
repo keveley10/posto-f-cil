@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Data access lives in src/lib/<entity>.ts (queryOptions + supabase client CRUD); routes only render. Why: one place per table.
+- Tables `fornecedor`/`produto` keep the user's singular names and id_* columns; app has no sign-in, so RLS allows anon full CRUD. Why: user-specified schema, no auth requested.
