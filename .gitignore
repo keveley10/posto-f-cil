@@ -32,6 +32,4 @@ dist-ssr
 *.sw?
 
 # Environment variables (variáveis de ambiente)
-.env
-.env.*
 !.env.example
