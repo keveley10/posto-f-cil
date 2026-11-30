@@ -31,4 +31,5 @@ use the editor.
 
 ## Project rules
 - Data access lives in src/lib/<entity>.ts (queryOptions + supabase client CRUD); routes only render. Why: one place per table.
-- Tables `fornecedor`/`produto` keep the user's singular names and id_* columns; only signed-in users (Google sign-in) may read/write via RLS; all app pages live under src/routes/_authenticated. Why: security fix, data must not be public.
+- Tables `fornecedor`/`produto` keep the user's singular names and id_* columns; all app pages live under src/routes/_authenticated. Why: preserve the existing schema and protected navigation.
+- Authorization uses the database's `acesso_autorizado()` function in RLS and the shared `src/lib/acesso.ts` RPC helper in navigation; the function checks the current user's confirmed Auth email, not JWT email or browser storage. Why: one server-enforced authority prevents arbitrary Google accounts and forged metadata from accessing shared data.

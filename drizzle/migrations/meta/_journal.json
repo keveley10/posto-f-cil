@@ -15,6 +15,13 @@
       "when": 1795975061953,
       "tag": "0001_restringe_acesso_usuarios_logados",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796009556118,
+      "tag": "0002_restringe_acesso_emails_autorizados",
+      "breakpoints": true
     }
   ]
 }

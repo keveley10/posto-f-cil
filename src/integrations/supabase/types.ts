@@ -75,7 +75,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      acesso_autorizado: { Args: never; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
